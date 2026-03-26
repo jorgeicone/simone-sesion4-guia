@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 4 — Guía de Trabajo | Simoné</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vo: #1c3a10;
+    --v: #2d5a1b;
+    --vm: #4a7c2f;
+    --vc: #b8d46a;
+    --cr: #f5f0e8;
+    --cr2: #ede5d5;
+    --oro: #c9a84c;
+    --text: #2a2a2a;
+    --muted: #7a7a6a;
+    --border: #d4c9b0;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(28,58,16,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cr);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px 0;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--vo);
+    color: var(--white);
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(184,212,106,0.08);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(184,212,106,0.05);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .session-badge {
+    background: var(--vc);
+    color: var(--vo);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .save-indicator {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--vc);
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.3s;
+  }
+  .save-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--vc);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    position: relative; z-index: 1;
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    position: relative; z-index: 1;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    position: relative; z-index: 1;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+  .meta-item .icon { font-size: 15px; }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--vo);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--v); }
+  .btn-outline {
+    background: transparent;
+    color: var(--vo);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--vo); background: rgba(28,58,16,0.04); }
+  .toolbar-spacer { flex: 1; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-bar-mini {
+    width: 120px;
+    height: 6px;
+    background: var(--cr2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill-mini {
+    height: 100%;
+    background: var(--vc);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── LAYOUT ── */
+  .main-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 48px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 28px;
+    align-items: start;
+  }
+  .left-col { display: flex; flex-direction: column; gap: 24px; }
+  .right-col { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 80px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--cr2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-verde { background: rgba(184,212,106,0.2); }
+  .icon-bosque { background: rgba(28,58,16,0.1); }
+  .icon-oro { background: rgba(201,168,76,0.15); }
+  .icon-tierra { background: rgba(237,229,213,0.8); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vo);
+  }
+  .card-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .card-body { padding: 20px 24px; }
+
+  /* ── AGENDA ── */
+  .agenda-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cr2);
+    position: relative;
+  }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-time {
+    min-width: 52px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vm);
+    font-family: 'Inter', sans-serif;
+    padding-top: 2px;
+  }
+  .agenda-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--vc);
+    border: 2px solid var(--vo);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .agenda-line {
+    position: absolute;
+    left: 82px;
+    top: 28px;
+    bottom: -14px;
+    width: 2px;
+    background: var(--cr2);
+  }
+  .agenda-item:last-child .agenda-line { display: none; }
+  .agenda-content { flex: 1; }
+  .agenda-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vo);
+    margin-bottom: 4px;
+  }
+  .agenda-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .agenda-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tag-work { background: rgba(184,212,106,0.2); color: var(--v); }
+  .tag-review { background: rgba(201,168,76,0.15); color: #8a6a1a; }
+  .tag-define { background: rgba(28,58,16,0.08); color: var(--vo); }
+  .tag-close { background: rgba(237,229,213,0.9); color: var(--muted); }
+
+  /* ── EDITABLE FIELDS ── */
+  .field-group {
+    margin-bottom: 20px;
+  }
+  .field-group:last-child { margin-bottom: 0; }
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vm);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-label .pencil {
+    font-size: 11px;
+    color: var(--border);
+  }
+  .editable-field {
+    width: 100%;
+    background: var(--cr);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .editable-field:focus {
+    border-color: var(--vm);
+    box-shadow: 0 0 0 3px rgba(74,124,47,0.12);
+    background: var(--white);
+  }
+  .editable-field::placeholder { color: #b0a898; }
+  .editable-field.short { min-height: 44px; resize: none; }
+
+  /* ── BLOQUES DE TRABAJO ── */
+  .work-block {
+    background: var(--cr);
+    border-radius: 12px;
+    border-left: 4px solid var(--vc);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .work-block:last-child { margin-bottom: 0; }
+  .work-block.block-oro { border-left-color: var(--oro); }
+  .work-block.block-bosque { border-left-color: var(--vo); }
+  .work-block-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--vo);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .work-block-fields { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ── CHECKLIST ── */
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--cr);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .check-item:hover { border-color: var(--vm); }
+  .check-item.done { opacity: 0.6; }
+  .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .check-item.done .check-box {
+    background: var(--vm);
+    border-color: var(--vm);
+    color: white;
+  }
+  .check-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .check-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SIDEBAR CARDS ── */
+  .sidebar-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--cr2);
+  }
+  .sidebar-stat:last-child { border-bottom: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--vo);
+    min-width: 36px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .stat-sub { font-size: 11px; color: var(--vm); margin-top: 1px; }
+
+  .semilla-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    background: rgba(184,212,106,0.12);
+    border-radius: 10px;
+    border: 1px solid rgba(184,212,106,0.3);
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--vo);
+    line-height: 1.4;
+  }
+  .semilla-item:last-child { margin-bottom: 0; }
+  .semilla-icon { flex-shrink: 0; }
+
+  .material-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cr2);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .material-item:last-child { border-bottom: none; }
+  .material-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--vc);
+    flex-shrink: 0;
+  }
+  .material-link {
+    font-size: 11px;
+    color: var(--vm);
+    text-decoration: none;
+  }
+  .material-link:hover { text-decoration: underline; }
+
+  /* ── ACUERDOS ── */
+  .acuerdo-row {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: start;
+  }
+  .acuerdo-row:last-child { margin-bottom: 0; }
+
+  /* ── RESUMEN BOX ── */
+  .resumen-box {
+    background: linear-gradient(135deg, var(--vo) 0%, var(--v) 100%);
+    border-radius: 14px;
+    padding: 20px 22px;
+    color: white;
+  }
+  .resumen-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: var(--vc);
+  }
+  .resumen-item {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .resumen-item:last-child { margin-bottom: 0; }
+  .resumen-num {
+    font-weight: 700;
+    color: var(--vc);
+    min-width: 16px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .toolbar, .save-indicator { display: none !important; }
+    body { background: white; }
+    .main-grid { padding: 20px; }
+    .right-col { display: none; }
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; padding: 20px; }
+    .right-col { position: static; }
+    .page-header { padding: 24px 20px; }
+    .toolbar { padding: 10px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────── HEADER ──────────── -->
+<div class="page-header">
+  <div class="header-top">
+    <span class="session-badge">Sesión 4</span>
+    <div class="save-indicator" id="saveIndicator">
+      <div class="save-dot"></div>
+      <span id="saveText">Guardado automático activo</span>
+    </div>
+  </div>
+  <h1 class="page-title">Embudos de Venta<br>y Paquete Micelio</h1>
+  <p class="page-subtitle">Acompañamiento Simoné · Nathalia Zapata · Jorge Hugo</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="icon">📅</span> Sesión #4 de 8</div>
+    <div class="meta-item"><span class="icon">⏱️</span> 90 minutos</div>
+    <div class="meta-item"><span class="icon">🎯</span> Diseño de embudos + Definición Micelio</div>
+    <div class="meta-item"><span class="icon">📍</span> Construcción de sistema comercial</div>
+  </div>
+</div>
+
+<!-- ──────────── TOOLBAR ──────────── -->
+<div class="toolbar">
+  <button class="btn btn-outline" onclick="window.print()">🖨️ Imprimir</button>
+  <button class="btn btn-outline" onclick="exportarNotes()">📋 Exportar notas</button>
+  <div class="toolbar-spacer"></div>
+  <div class="progress-wrap">
+    <span id="progressLabel">0 de 6 secciones completadas</span>
+    <div class="progress-bar-mini">
+      <div class="progress-fill-mini" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="limpiarSesion()">🗑️ Nueva sesión</button>
+</div>
+
+<!-- ──────────── MAIN GRID ──────────── -->
+<div class="main-grid">
+
+  <!-- LEFT COL -->
+  <div class="left-col">
+
+    <!-- 1. CONTEXTO Y REVISIÓN -->
+    <div class="card" id="sec1">
+      <div class="card-header">
+        <div class="card-icon icon-tierra">🔍</div>
+        <div>
+          <div class="card-title">1 · Revisión de Compromisos</div>
+          <div class="card-subtitle">Apertura · 10 min</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="checklist" id="compromisosList">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div>
+              <div class="check-text">Estructura Micelio + Comunicaciones revisada</div>
+              <div class="check-sub">¿Se reorganizaron los roles operativos?</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div>
+              <div class="check-text">Plan de contenido LinkedIn activo</div>
+              <div class="check-sub">¿Cuántas piezas publicadas desde Sesión 3?</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div>
+              <div class="check-text">Prospección iniciada (al menos 5 contactos)</div>
+              <div class="check-sub">¿Hay interesados activos en pipeline?</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div>
+              <div class="check-text">Encuesta de satisfacción enviada</div>
+              <div class="check-sub">¿Cuántas respuestas recibidas?</div>
+            </div>
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:16px;">
+          <div class="field-label">✏️ Notas de apertura <span class="pencil">— editable</span></div>
+          <textarea class="editable-field" data-key="notas_apertura" placeholder="¿Cómo llegó Nathalia a esta sesión? ¿Qué novedades trae desde la última vez? Avances, bloqueos, ánimo general..." rows="4"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. EMBUDOS DE VENTA -->
+    <div class="card" id="sec2">
+      <div class="card-header">
+        <div class="card-icon icon-verde">🌿</div>
+        <div>
+          <div class="card-title">2 · Mapeo de Embudos de Venta</div>
+          <div class="card-subtitle">Bloque principal · 30 min · Usar Herramienta de Embudos</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="work-block">
+          <div class="work-block-title">🍄 Embudo Micelio</div>
+          <div class="work-block-fields">
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Quién es el cliente ideal de Micelio?</div>
+              <textarea class="editable-field short" data-key="micelio_cliente" placeholder="Perfil, edad, contexto, pain points principales..."></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Cómo llega actualmente? (etapa de conciencia)</div>
+              <textarea class="editable-field short" data-key="micelio_llegada" placeholder="¿Instagram, referidos, eventos, búsqueda directa?"></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Qué hace antes de comprar? (consideración)</div>
+              <textarea class="editable-field short" data-key="micelio_considera" placeholder="¿Pide más info, asiste a taller, espera contenido, cotiza?"></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Qué lo hace decidir? (conversión)</div>
+              <textarea class="editable-field short" data-key="micelio_decision" placeholder="¿Qué gatilla la compra? ¿Precio, garantía, testimonio, urgencia?"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-block block-oro">
+          <div class="work-block-title">🌱 Embudo Asesorías</div>
+          <div class="work-block-fields">
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Quién pide asesoría y para qué?</div>
+              <textarea class="editable-field short" data-key="asesoria_cliente" placeholder="Empresas, emprendedores, restaurantes, hoteles..."></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Cuánto dura el ciclo de venta promedio?</div>
+              <textarea class="editable-field short" data-key="asesoria_ciclo" placeholder="Desde primer contacto hasta contrato firmado..."></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Qué fricción existe en el proceso actual?</div>
+              <textarea class="editable-field short" data-key="asesoria_friccion" placeholder="Demoras, falta de claridad en oferta, precio alto percibido..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-block block-bosque">
+          <div class="work-block-title">🎪 Embudo Talleres / Eventos</div>
+          <div class="work-block-fields">
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Cómo se están llenando los talleres hoy?</div>
+              <textarea class="editable-field short" data-key="talleres_actual" placeholder="Publicaciones, lista de espera, aliados, recomendados..."></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">¿Qué canal tiene mejor conversión?</div>
+              <textarea class="editable-field short" data-key="talleres_canal" placeholder="Instagram stories, WhatsApp, email, LinkedIn..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:8px;">
+          <div class="field-label">💡 Hallazgos clave del mapeo</div>
+          <textarea class="editable-field" data-key="embudos_hallazgos" placeholder="¿Qué patrón común vimos en los 3 embudos? ¿Dónde se pierde más gente? ¿Qué hay que arreglar primero?..." rows="4"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PAQUETE MICELIO -->
+    <div class="card" id="sec3">
+      <div class="card-header">
+        <div class="card-icon icon-bosque">🍄</div>
+        <div>
+          <div class="card-title">3 · Definición del Paquete Micelio</div>
+          <div class="card-subtitle">Trabajo profundo · 25 min</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-group">
+          <div class="field-label">¿Qué incluye el Paquete Micelio?</div>
+          <textarea class="editable-field" data-key="micelio_incluye" placeholder="Lista detallada de entregables, sesiones, materiales, acceso digital, seguimiento..." rows="5"></textarea>
+        </div>
+        <div class="acuerdo-row">
+          <div class="field-group" style="margin-bottom:0">
+            <div class="field-label">Precio actual</div>
+            <input type="text" class="editable-field short" data-key="micelio_precio_actual" placeholder="COP / USD">
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <div class="field-label">Precio objetivo</div>
+            <input type="text" class="editable-field short" data-key="micelio_precio_objetivo" placeholder="COP / USD">
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">¿Cuál es la promesa central del paquete?</div>
+          <textarea class="editable-field" data-key="micelio_promesa" placeholder="En 1-2 oraciones: ¿qué transforma, logra o resuelve este paquete para el cliente?..." rows="3"></textarea>
+        </div>
+        <div class="field-group">
+          <div class="field-label">¿Cómo se diferencia de lo que hay en el mercado?</div>
+          <textarea class="editable-field" data-key="micelio_diferencial" placeholder="¿Qué hace único al enfoque de Simoné vs. otros productores o formadores de hongos?..." rows="3"></textarea>
+        </div>
+        <div class="field-group">
+          <div class="field-label">¿Cuántos cupos por cohorte? ¿Con qué frecuencia?</div>
+          <textarea class="editable-field short" data-key="micelio_cupos" placeholder="Ej: 12 personas, cada 2 meses..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DISEÑO CTA / LLAMADOS -->
+    <div class="card" id="sec4">
+      <div class="card-header">
+        <div class="card-icon icon-verde">📣</div>
+        <div>
+          <div class="card-title">4 · Llamados a la Acción por Servicio</div>
+          <div class="card-subtitle">Activación · 15 min</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="work-block">
+          <div class="work-block-title">CTA Micelio</div>
+          <div class="work-block-fields">
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">CTA principal (texto exacto)</div>
+              <input type="text" class="editable-field short" data-key="cta_micelio" placeholder="Ej: 'Reserva tu lugar en la próxima cohorte →'">
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">Dónde aparece y en qué formato</div>
+              <input type="text" class="editable-field short" data-key="cta_micelio_donde" placeholder="Bio Instagram, landing page, WhatsApp, stories...">
+            </div>
+          </div>
+        </div>
+        <div class="work-block block-oro">
+          <div class="work-block-title">CTA Asesorías</div>
+          <div class="work-block-fields">
+            <div class="field-group" style="margin-bottom:0">
+              <div class="field-label">CTA principal</div>
+              <input type="text" class="editable-field short" data-key="cta_asesoria" placeholder="Ej: 'Agenda una consulta gratuita de 30 min →'">
+            </div>
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:12px;">
+          <div class="field-label">Notas sobre CTAs</div>
+          <textarea class="editable-field" data-key="cta_notas" placeholder="¿Qué tono funciona mejor? ¿Urgencia, escasez, comunidad? ¿Qué CTA probar primero?..." rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ACUERDOS -->
+    <div class="card" id="sec5">
+      <div class="card-header">
+        <div class="card-icon icon-oro">🤝</div>
+        <div>
+          <div class="card-title">5 · Acuerdos y Compromisos</div>
+          <div class="card-subtitle">Cierre · 10 min</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:16px; font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">
+          <span>Compromiso</span>
+          <span>Fecha límite</span>
+        </div>
+        <div id="acuerdosContainer">
+          <div class="acuerdo-row">
+            <textarea class="editable-field short" data-key="acuerdo_1" placeholder="Compromiso de Nathalia..."></textarea>
+            <input type="text" class="editable-field short" data-key="fecha_1" placeholder="Fecha">
+          </div>
+          <div class="acuerdo-row">
+            <textarea class="editable-field short" data-key="acuerdo_2" placeholder="Compromiso 2..."></textarea>
+            <input type="text" class="editable-field short" data-key="fecha_2" placeholder="Fecha">
+          </div>
+          <div class="acuerdo-row">
+            <textarea class="editable-field short" data-key="acuerdo_3" placeholder="Compromiso 3..."></textarea>
+            <input type="text" class="editable-field short" data-key="fecha_3" placeholder="Fecha">
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:4px;">
+          <div class="field-label">Compromiso de Jorge (facilitador)</div>
+          <textarea class="editable-field short" data-key="acuerdo_jorge" placeholder="¿Qué entregas tú antes de la Sesión 5?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. SEMILLAS S5 -->
+    <div class="card" id="sec6">
+      <div class="card-header">
+        <div class="card-icon icon-verde">🌱</div>
+        <div>
+          <div class="card-title">6 · Semillas para Sesión 5</div>
+          <div class="card-subtitle">Lo que viene · 5 min</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-group">
+          <div class="field-label">Temas que dejamos abiertos para continuar</div>
+          <textarea class="editable-field" data-key="semillas_s5" placeholder="Ej: Estructura de precios por escala, estrategia de alianzas para ampliar Micelio, revisión de piezas de contenido producidas..." rows="4"></textarea>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Ánimo y sensación de cierre de sesión</div>
+          <textarea class="editable-field short" data-key="animosidad" placeholder="¿Cómo cerró Nathalia? ¿Energizada, abrumada, con claridad, con dudas?"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /left-col -->
+
+  <!-- RIGHT COL (SIDEBAR) -->
+  <div class="right-col">
+
+    <!-- Contexto rápido -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-tierra">📊</div>
+        <div>
+          <div class="card-title">Contexto del Proceso</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sidebar-stat">
+          <div class="stat-num">4/8</div>
+          <div>
+            <div class="stat-label">Sesión actual</div>
+            <div class="stat-sub">Mitad del acompañamiento</div>
+          </div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="stat-num">9</div>
+          <div>
+            <div class="stat-label">Roles identificados</div>
+            <div class="stat-sub">4–5 subcotizados (S2)</div>
+          </div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="stat-num">3</div>
+          <div>
+            <div class="stat-label">Embudos a mapear</div>
+            <div class="stat-sub">Micelio · Asesoría · Talleres</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agenda rápida -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-verde">🕐</div>
+        <div><div class="card-title">Agenda</div></div>
+      </div>
+      <div class="card-body">
+        <div class="agenda-item">
+          <div class="agenda-time">00–10</div>
+          <div class="agenda-dot"></div>
+          <div class="agenda-line"></div>
+          <div class="agenda-content">
+            <div class="agenda-label">Revisión compromisos</div>
+            <span class="agenda-tag tag-review">Check-in</span>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">10–40</div>
+          <div class="agenda-dot"></div>
+          <div class="agenda-line"></div>
+          <div class="agenda-content">
+            <div class="agenda-label">Mapeo de embudos</div>
+            <span class="agenda-tag tag-work">Trabajo</span>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">40–65</div>
+          <div class="agenda-dot"></div>
+          <div class="agenda-line"></div>
+          <div class="agenda-content">
+            <div class="agenda-label">Paquete Micelio</div>
+            <span class="agenda-tag tag-define">Definición</span>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">65–80</div>
+          <div class="agenda-dot"></div>
+          <div class="agenda-line"></div>
+          <div class="agenda-content">
+            <div class="agenda-label">CTAs por servicio</div>
+            <span class="agenda-tag tag-work">Activación</span>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-time">80–90</div>
+          <div class="agenda-dot"></div>
+          <div class="agenda-content">
+            <div class="agenda-label">Acuerdos + cierre</div>
+            <span class="agenda-tag tag-close">Cierre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Materiales -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-tierra">📎</div>
+        <div><div class="card-title">Materiales de Sesión</div></div>
+      </div>
+      <div class="card-body">
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <div>Herramienta: Diseño de Embudos</div>
+            <a href="#" class="material-link">Usar en sesión →</a>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <div>Plan de Acción (S2)</div>
+            <a href="https://jorgeicone.github.io/simone-plan-accion/" target="_blank" class="material-link">Ver progreso →</a>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <div>Diagnóstico Operativo (S2)</div>
+            <a href="https://jorgeicone.github.io/simone-diagnostico-s2/" target="_blank" class="material-link">Ver informe →</a>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <div>Diagnóstico de Alianzas</div>
+            <a href="https://jorgeicone.github.io/simone-diagnostico-alianzas/" target="_blank" class="material-link">Usar herramienta →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen objetivo -->
+    <div class="resumen-box">
+      <div class="resumen-title">🎯 Objetivo de esta sesión</div>
+      <div class="resumen-item"><span class="resumen-num">1.</span> Tener los 3 embudos mapeados con etapas claras</div>
+      <div class="resumen-item"><span class="resumen-num">2.</span> Paquete Micelio con contenido, precio y promesa definidos</div>
+      <div class="resumen-item"><span class="resumen-num">3.</span> Al menos 2 CTAs activos listos para publicar</div>
+      <div class="resumen-item"><span class="resumen-num">4.</span> 3 compromisos concretos con fecha para S5</div>
+    </div>
+
+    <!-- Semillas previas -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-verde">🌱</div>
+        <div><div class="card-title">Semillas de S2/S3</div></div>
+      </div>
+      <div class="card-body">
+        <div class="semilla-item"><span class="semilla-icon">🌿</span> Definir precio Micelio según capacidad real</div>
+        <div class="semilla-item"><span class="semilla-icon">📊</span> Crear embudo específico por línea de servicio</div>
+        <div class="semilla-item"><span class="semilla-icon">🤝</span> Explorar alianzas para captación Micelio</div>
+      </div>
+    </div>
+
+  </div><!-- /right-col -->
+
+</div><!-- /main-grid -->
+
+<script>
+// ── AUTO-SAVE ──
+const LS_KEY = 'simone_sesion4_guia_v1';
+let saveTimer;
+
+function getState() {
+  const state = { checks: [], fields: {} };
+  document.querySelectorAll('.check-item').forEach((el, i) => {
+    state.checks[i] = el.classList.contains('done');
+  });
+  document.querySelectorAll('[data-key]').forEach(el => {
+    state.fields[el.dataset.key] = el.value || el.textContent;
+  });
+  return state;
+}
+
+function applyState(state) {
+  if (!state) return;
+  document.querySelectorAll('.check-item').forEach((el, i) => {
+    if (state.checks && state.checks[i]) {
+      el.classList.add('done');
+      el.querySelector('.check-box').textContent = '✓';
+    }
+  });
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const val = state.fields && state.fields[el.dataset.key];
+    if (val !== undefined) el.value = val;
+  });
+}
+
+function saveState() {
+  const state = getState();
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+  showSaved();
+  updateProgress();
+}
+
+function showSaved() {
+  const el = document.getElementById('saveText');
+  el.textContent = 'Guardado · ' + new Date().toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('saveIndicator').style.opacity = '1';
+  setTimeout(() => {
+    document.getElementById('saveIndicator').style.opacity = '0.7';
+  }, 2000);
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 800);
+}
+
+document.querySelectorAll('[data-key]').forEach(el => {
+  el.addEventListener('input', scheduleSave);
+});
+
+function toggleCheck(el) {
+  const box = el.querySelector('.check-box');
+  if (el.classList.contains('done')) {
+    el.classList.remove('done');
+    box.textContent = '';
+  } else {
+    el.classList.add('done');
+    box.textContent = '✓';
+  }
+  saveState();
+}
+
+function updateProgress() {
+  const sections = ['sec1','sec2','sec3','sec4','sec5','sec6'];
+  let done = 0;
+  sections.forEach(id => {
+    const sec = document.getElementById(id);
+    const fields = sec.querySelectorAll('[data-key]');
+    let filled = 0;
+    fields.forEach(f => { if ((f.value || '').trim().length > 3) filled++; });
+    if (filled >= Math.ceil(fields.length * 0.4)) done++;
+  });
+  const pct = Math.round((done / sections.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' de ' + sections.length + ' secciones completadas';
+}
+
+function exportarNotes() {
+  const lines = ['GUÍA SESIÓN 4 — SIMONÉ', '='.repeat(40), ''];
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const val = (el.value || '').trim();
+    if (val) {
+      lines.push('[' + el.dataset.key.replace(/_/g, ' ').toUpperCase() + ']');
+      lines.push(val);
+      lines.push('');
+    }
+  });
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Sesion4-Notas-Simone.txt';
+  a.click();
+}
+
+function limpiarSesion() {
+  if (!confirm('¿Confirmas que quieres borrar todas las notas de esta sesión? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem(LS_KEY);
+  location.reload();
+}
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem(LS_KEY);
+  if (saved) {
+    try { applyState(JSON.parse(saved)); } catch(e) {}
+  }
+  updateProgress();
+});
+</script>
+
+</body>
+</html>
